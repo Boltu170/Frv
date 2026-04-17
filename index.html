@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MOD 010837 – Financial Environment & Analysis | 150Q Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #2d3748;
+    --gold: #d4a847;
+    --gold-light: #f0c96a;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --correct: #3fb950;
+    --correct-bg: #1e5c35;
+    --wrong: #f85149;
+    --wrong-bg: #5c1e1e;
+    --accent: #58a6ff;
+    --radius: 12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.6;min-height:100vh;}
+
+.hero{background:linear-gradient(135deg,#0d1117 0%,#1a1f2e 50%,#0d1117 100%);border-bottom:1px solid var(–border);padding:48px 24px 36px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:’’;position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(ellipse,rgba(212,168,71,0.08) 0%,transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-block;background:rgba(212,168,71,0.12);border:1px solid rgba(212,168,71,0.3);color:var(–gold);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:20px;}
+.hero h1{font-family:‘Playfair Display’,serif;font-size:clamp(28px,5vw,52px);font-weight:900;color:#fff;letter-spacing:-0.5px;line-height:1.1;margin-bottom:10px;}
+.hero h1 span{color:var(–gold);}
+.hero p{color:var(–muted);font-size:15px;font-weight:300;max-width:520px;margin:0 auto 28px;}
+
+.dashboard{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:24px;max-width:900px;margin:0 auto;}
+.stat-card{background:var(–surface);border:1px solid var(–border);border-radius:var(–radius);padding:16px 24px;text-align:center;min-width:130px;}
+.stat-num{font-family:‘Playfair Display’,serif;font-size:32px;font-weight:700;color:var(–gold);}
+.stat-label{font-size:12px;color:var(–muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+.progress-wrap{max-width:860px;margin:0 auto 8px;padding:0 24px;}
+.progress-bar-outer{background:var(–surface2);border-radius:100px;height:8px;overflow:hidden;}
+.progress-bar-inner{height:100%;background:linear-gradient(90deg,var(–gold),var(–gold-light));border-radius:100px;transition:width 0.4s ease;width:0%;}
+.progress-text{font-size:12px;color:var(–muted);text-align:right;margin-top:6px;}
+
+.topic-nav{max-width:900px;margin:20px auto 0;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap;}
+.tab-btn{background:var(–surface);border:1px solid var(–border);color:var(–muted);font-size:12px;letter-spacing:0.5px;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all 0.2s;font-family:‘Source Sans 3’,sans-serif;}
+.tab-btn:hover,.tab-btn.active{background:var(–gold);border-color:var(–gold);color:#000;font-weight:600;}
+
+.quiz-area{max-width:860px;margin:24px auto 60px;padding:0 24px;}
+
+.q-card{background:var(–surface);border:1px solid var(–border);border-radius:var(–radius);padding:28px 32px;margin-bottom:20px;transition:border-color 0.2s;position:relative;}
+.q-card.answered{border-color:var(–border);}
+.q-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;}
+.q-num{background:linear-gradient(135deg,var(–gold),var(–gold-light));color:#000;font-weight:700;font-size:11px;letter-spacing:1px;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;font-family:‘Source Sans 3’,sans-serif;}
+.q-topic{font-size:11px;color:var(–accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.q-text{font-size:16px;font-weight:400;color:var(–text);line-height:1.6;}
+.q-type{font-size:11px;color:var(–muted);margin-top:4px;}
+
+.options{display:grid;gap:10px;margin-top:4px;}
+.opt{background:var(–surface2);border:1.5px solid var(–border);border-radius:8px;padding:12px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all 0.2s;font-size:15px;}
+.opt:hover:not(.disabled){border-color:var(–gold);background:#1e2a1a;}
+.opt.disabled{cursor:default;}
+.opt-letter{width:26px;height:26px;border-radius:50%;background:var(–border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:all 0.2s;}
+.opt.correct-ans{border-color:var(–correct);background:var(–correct-bg);color:#ffffff;}
+.opt.correct-ans .opt-letter{background:var(–correct);color:#fff;}
+.opt.wrong-ans{border-color:var(–wrong);background:var(–wrong-bg);color:#ffffff;}
+.opt.wrong-ans .opt-letter{background:var(–wrong);color:#fff;}
+.opt.selected-correct{border-color:var(–correct);background:var(–correct-bg);}
+.opt.selected-correct .opt-letter{background:var(–correct);color:#fff;}
+.opt.selected-wrong{border-color:var(–wrong);background:var(–wrong-bg);}
+.opt.selected-wrong .opt-letter{background:var(–wrong);color:#fff;}
+
+.tf-wrap{display:flex;gap:12px;margin-top:4px;}
+.tf-btn{flex:1;padding:14px;border-radius:8px;border:1.5px solid var(–border);background:var(–surface2);cursor:pointer;font-size:15px;font-weight:600;transition:all 0.2s;font-family:‘Source Sans 3’,sans-serif;color:var(–text);}
+.tf-btn:hover:not(.disabled){border-color:var(–gold);}
+.tf-btn.disabled{cursor:default;}
+.tf-btn.correct-ans{border-color:var(–correct);background:var(–correct-bg);color:var(–correct);}
+.tf-btn.wrong-ans{border-color:var(–wrong);background:var(–wrong-bg);color:var(–wrong);}
+
+.explanation{margin-top:16px;padding:16px 18px;background:rgba(88,166,255,0.06);border-left:3px solid var(–accent);border-radius:0 8px 8px 0;font-size:14px;color:var(–muted);line-height:1.7;display:none;}
+.explanation.show{display:block;animation:fadeIn 0.3s ease;}
+.explanation strong{color:var(–text);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+.result-banner{display:none;max-width:860px;margin:0 auto 32px;padding:0 24px;}
+.result-inner{background:linear-gradient(135deg,var(–surface),var(–surface2));border:1px solid var(–gold);border-radius:var(–radius);padding:32px;text-align:center;}
+.result-inner h2{font-family:‘Playfair Display’,serif;font-size:32px;color:var(–gold);margin-bottom:8px;}
+.result-inner p{color:var(–muted);font-size:15px;}
+.result-score{font-size:64px;font-family:‘Playfair Display’,serif;font-weight:900;color:#fff;margin:12px 0;}
+
+.reset-btn{background:var(–gold);color:#000;border:none;padding:12px 32px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px;font-family:‘Source Sans 3’,sans-serif;transition:all 0.2s;}
+.reset-btn:hover{background:var(–gold-light);}
+
+.scroll-top{position:fixed;bottom:28px;right:28px;background:var(–gold);color:#000;border:none;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(212,168,71,0.4);transition:all 0.2s;z-index:100;}
+.scroll-top.show{display:flex;}
+
+@media(max-width:600px){
+.q-card{padding:20px 18px;}
+.hero h1{font-size:26px;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Revision Resource</div>
+  <h1>MOD 010837 – Financial<br/><span>Environment & Analysis</span></h1>
+  <p>150 practice questions covering every topic across all three exam papers. Answer each question, then reveal the explanation.</p>
+</div>
+
+<div class="dashboard">
+  <div class="stat-card"><div class="stat-num" id="statTotal">150</div><div class="stat-label">Questions</div></div>
+  <div class="stat-card"><div class="stat-num" id="statAnswered">0</div><div class="stat-label">Answered</div></div>
+  <div class="stat-card"><div class="stat-num" id="statCorrect">0</div><div class="stat-label">Correct</div></div>
+  <div class="stat-card"><div class="stat-num" id="statScore">0%</div><div class="stat-label">Score</div></div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <div class="progress-text" id="progressText">0 of 150 answered</div>
+</div>
+
+<div class="topic-nav" id="topicNav">
+  <button class="tab-btn active" onclick="filterTopic('all',this)">All (150)</button>
+  <button class="tab-btn" onclick="filterTopic('ratios',this)">Financial Ratios</button>
+  <button class="tab-btn" onclick="filterTopic('esg',this)">ESG</button>
+  <button class="tab-btn" onclick="filterTopic('fintech',this)">FinTech</button>
+  <button class="tab-btn" onclick="filterTopic('npv',this)">NPV & Payback</button>
+  <button class="tab-btn" onclick="filterTopic('statements',this)">Financial Statements</button>
+  <button class="tab-btn" onclick="filterTopic('data',this)">Data & Sources</button>
+  <button class="tab-btn" onclick="filterTopic('fraud',this)">Fraud & Law</button>
+  <button class="tab-btn" onclick="filterTopic('finance',this)">Finance & Markets</button>
+</div>
+
+<div class="quiz-area" id="quizArea"></div>
+
+<div class="result-banner" id="resultBanner">
+  <div class="result-inner">
+    <h2>Quiz Complete!</h2>
+    <div class="result-score" id="finalScore">0%</div>
+    <p id="finalMsg"></p>
+    <button class="reset-btn" onclick="resetQuiz()">Restart Quiz</button>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const QUESTIONS = [
+
+// ─── FINANCIAL RATIOS (1–20) ───────────────────────────────────────────────
+{id:1,topic:'ratios',type:'mc',text:'Hartley Ltd reported cost of sales of £480,000 and average inventory of £80,000. What does Hartley Ltd\'s stock turnover ratio indicate?',
+opts:['3 times – very poor inventory control','4 times – below-average performance','6 times – efficient inventory management','10 times – unrealistically high turnover'],
+ans:2,exp:'Stock Turnover = Cost of Sales ÷ Average Inventory = £480,000 ÷ £80,000 = <strong>6 times</strong>. A higher figure generally means inventory is being sold quickly and efficiently.'},
+
+{id:2,topic:'ratios',type:'mc',text:'Apex Ltd generated an operating profit of £60,000 and total capital employed of £400,000. Which statement correctly describes Apex Ltd\'s ROCE?',
+opts:['10% – below average efficiency','15% – moderate efficiency in using long-term capital','20% – effective use of long-term capital','25% – very high efficiency'],
+ans:1,exp:'ROCE = Operating Profit ÷ Capital Employed = £60,000 ÷ £400,000 = <strong>15%</strong>. This is considered moderate – the business is generating 15p of profit for every £1 of capital employed.'},
+
+{id:3,topic:'ratios',type:'mc',text:'A company has current assets of £250,000 and current liabilities of £125,000. What is the current ratio?',
+opts:['0.5:1 – poor liquidity','1:1 – barely adequate','2:1 – healthy liquidity','4:1 – excessive idle resources'],
+ans:2,exp:'Current Ratio = Current Assets ÷ Current Liabilities = £250,000 ÷ £125,000 = <strong>2:1</strong>. This is generally considered a healthy level of short-term liquidity.'},
+
+{id:4,topic:'ratios',type:'mc',text:'Gamma Ltd has current assets of £360,000, inventory of £90,000, and current liabilities of £120,000. What is Gamma Ltd\'s acid test (quick) ratio?',
+opts:['2.25 – excessive liquid reserves','3.0 – dangerously high','2.25 – able to meet short-term liabilities without selling inventory','0.75 – serious liquidity concern'],
+ans:2,exp:'Acid Test = (Current Assets – Inventory) ÷ Current Liabilities = (£360,000 – £90,000) ÷ £120,000 = £270,000 ÷ £120,000 = <strong>2.25</strong>. This means the company can comfortably meet short-term liabilities without relying on inventory sales.'},
+
+{id:5,topic:'ratios',type:'mc',text:'Clearway Ltd reports net profit of £36,000 and total sales revenue of £400,000. What is the net profit margin?',
+opts:['7%','9%','11%','36%'],
+ans:1,exp:'Net Profit Margin = Net Profit ÷ Sales Revenue × 100 = £36,000 ÷ £400,000 × 100 = <strong>9%</strong>. This means the company retains 9p of profit for every £1 of revenue.'},
+
+{id:6,topic:'ratios',type:'mc',text:'Given that sales revenue is £200,000 and gross profit is £50,000, what is the gross profit margin?',
+opts:['15%','20%','25%','40%'],
+ans:2,exp:'Gross Profit Margin = Gross Profit ÷ Sales Revenue × 100 = £50,000 ÷ £200,000 × 100 = <strong>25%</strong>. This shows the company retains 25p from each £1 of sales after deducting the cost of goods sold.'},
+
+{id:7,topic:'ratios',type:'mc',text:'The debt-to-equity ratio primarily measures:',
+opts:['How efficiently a company uses its assets to generate profit','The relationship between long-term debt and shareholders\' equity','How quickly inventory is converted to sales','A company\'s ability to pay short-term obligations'],
+ans:1,exp:'The <strong>debt-to-equity ratio</strong> compares long-term debt (external finance) to shareholders\' equity (internal finance). It indicates the degree of financial leverage and risk.'},
+
+{id:8,topic:'ratios',type:'tf',text:'A high current ratio always indicates that a company is performing well financially.',
+ans:false,exp:'<strong>False.</strong> A very high current ratio may indicate that a company has excessive idle cash or inventory that is not being used productively. It must be interpreted in context – it measures liquidity, not overall performance.'},
+
+{id:9,topic:'ratios',type:'mc',text:'Which financial ratio best measures a company\'s ability to meet its short-term obligations?',
+opts:['Return on Capital Employed (ROCE)','Debt-to-Equity Ratio','Current Ratio','Net Profit Margin'],
+ans:2,exp:'The <strong>Current Ratio</strong> (Current Assets ÷ Current Liabilities) directly measures a company\'s ability to cover its short-term liabilities with its short-term assets.'},
+
+{id:10,topic:'ratios',type:'mc',text:'Falcon plc has operating profit of £200,000 and capital employed of £1,000,000. What is its ROCE?',
+opts:['5%','10%','20%','25%'],
+ans:2,exp:'ROCE = £200,000 ÷ £1,000,000 = <strong>20%</strong>. This shows effective use of long-term capital, generating 20p of operating profit per £1 employed.'},
+
+{id:11,topic:'ratios',type:'mc',text:'Which of the following would most likely indicate possible working capital pressure?',
+opts:['A rising gross profit margin','A falling stock turnover ratio combined with slowing receivables collection','A decrease in long-term debt','Increasing ROCE year on year'],
+ans:1,exp:'<strong>Working capital pressure</strong> typically shows up as slow stock movement and slow collection of receivables – meaning cash is tied up and the business may struggle to meet day-to-day obligations.'},
+
+{id:12,topic:'ratios',type:'mc',text:'Nelson Ltd reported cost of sales of £1,200,000 and average inventory of £200,000. How many times did Nelson Ltd turn over its inventory?',
+opts:['4 times','5 times','6 times','8 times'],
+ans:2,exp:'Stock Turnover = £1,200,000 ÷ £200,000 = <strong>6 times</strong>. This indicates efficient inventory management – the business sells and replaces its entire stock six times per year.'},
+
+{id:13,topic:'ratios',type:'mc',text:'An analyst notices a company\'s acid test ratio is 0.7. What does this most likely suggest?',
+opts:['The company has excessive cash reserves','The company is dependent on selling inventory to meet short-term obligations','The company has no debt','The company is highly profitable'],
+ans:1,exp:'An acid test ratio below 1.0 means the company <strong>cannot meet its short-term liabilities</strong> without relying on inventory sales, which are less liquid. This signals potential liquidity risk.'},
+
+{id:14,topic:'ratios',type:'mc',text:'Sunridge Ltd earns net profit of £54,000 from sales of £600,000. What is the net profit margin?',
+opts:['7%','8%','9%','10%'],
+ans:2,exp:'Net Profit Margin = £54,000 ÷ £600,000 × 100 = <strong>9%</strong>. The company retains 9p for every £1 of revenue after all costs.'},
+
+{id:15,topic:'ratios',type:'mc',text:'Bilal Electrical Ltd makes a net profit of £110,000 and has capital employed of £1,100,000. What is its ROCE?',
+opts:['9.1%','9.9%','10%','11%'],
+ans:2,exp:'ROCE = £110,000 ÷ £1,100,000 × 100 = <strong>10%</strong>. This indicates moderate efficiency in deploying long-term capital.'},
+
+{id:16,topic:'ratios',type:'mc',text:'Smith\'s Store has current assets of £180,000 and current liabilities of £120,000. What is the current ratio?',
+opts:['0.67:1','1.5:1','2:1','3:1'],
+ans:1,exp:'Current Ratio = £180,000 ÷ £120,000 = <strong>1.5:1</strong>. This is generally considered acceptable, though analysts would compare it to the industry average.'},
+
+{id:17,topic:'ratios',type:'mc',text:'Which ratio is most directly useful when assessing whether a company can pay its suppliers next month?',
+opts:['ROCE','Gross profit margin','Current ratio or acid test ratio','Debt-to-equity ratio'],
+ans:2,exp:'The <strong>current ratio</strong> and <strong>acid test ratio</strong> measure short-term liquidity – directly relevant to whether a company can meet obligations like supplier payments in the near term.'},
+
+{id:18,topic:'ratios',type:'mc',text:'A company\'s stock turnover ratio has fallen from 8 times to 4 times over three years. What does this most likely indicate?',
+opts:['Improved efficiency in selling inventory','Inventory is accumulating or demand has slowed','The company has fewer products','ROCE has improved significantly'],
+ans:1,exp:'A <strong>falling stock turnover</strong> ratio means inventory is taking longer to sell. This could indicate declining demand, overordering, or inefficient inventory management.'},
+
+{id:19,topic:'ratios',type:'mc',text:'Parkway Ltd has sales of £300,000 and cost of sales of £210,000. What is the gross profit margin?',
+opts:['25%','30%','35%','70%'],
+ans:1,exp:'Gross Profit = £300,000 – £210,000 = £90,000. Gross Profit Margin = £90,000 ÷ £300,000 × 100 = <strong>30%</strong>.'},
+
+{id:20,topic:'ratios',type:'mc',text:'Which of the following correctly describes a limitation of financial ratio analysis?',
+opts:['Ratios are too simple to calculate','Ratios provide absolute values making comparison easy','Ratios may be distorted by different accounting policies between companies','Ratios eliminate the need to read financial statements'],
+ans:2,exp:'A key limitation is that different companies may use <strong>different accounting policies</strong> (e.g., depreciation methods), making ratios between companies less directly comparable. Context and notes must always be considered.'},
+
+// ─── ESG (21–40) ──────────────────────────────────────────────────────────
+{id:21,topic:'esg',type:'mc',text:'Which of the following is NOT a core pillar of ESG?',
+opts:['Environmental sustainability','Social responsibility','Globalisation','Governance integrity'],
+ans:2,exp:'ESG stands for <strong>Environmental, Social, and Governance</strong>. Globalisation is not one of its three pillars. ESG evaluates non-financial performance across these three dimensions.'},
+
+{id:22,topic:'esg',type:'mc',text:'Which ESG reporting framework specifically focuses on climate-related financial risks and opportunities?',
+opts:['GRI (Global Reporting Initiative)','SASB (Sustainability Accounting Standards Board)','TCFD (Task Force on Climate-related Financial Disclosures)','UN Sustainable Development Goals'],
+ans:2,exp:'The <strong>TCFD</strong> was established specifically to help companies disclose climate-related financial risks and opportunities in a consistent, comparable way for investors and lenders.'},
+
+{id:23,topic:'esg',type:'mc',text:'A company introduces an independent board audit committee with full transparency over executive pay. Which ESG dimension does this primarily strengthen?',
+opts:['Environmental','Social','Governance','Financial'],
+ans:2,exp:'<strong>Governance</strong> (the G in ESG) relates to how a company is directed and controlled – including board transparency, accountability, executive pay, and audit processes.'},
+
+{id:24,topic:'esg',type:'mc',text:'A company publishes impressive ESG reports but makes no meaningful operational changes. This is best described as:',
+opts:['Effective governance','Social responsibility in action','Greenwashing','Regulatory compliance'],
+ans:2,exp:'<strong>Greenwashing</strong> is when a company makes ESG-related claims for marketing or reputational benefit without genuine underlying change. It is a significant criticism of ESG reporting.'},
+
+{id:25,topic:'esg',type:'mc',text:'What is the primary purpose of obtaining independent assurance over ESG disclosures?',
+opts:['To help the company market its products more effectively','To verify the accuracy and reliability of ESG information reported','To replace the role of internal controls','To increase short-term profits'],
+ans:1,exp:'<strong>ESG assurance</strong> involves independent verification of ESG data and disclosures. Its primary purpose is to give stakeholders confidence that the information is accurate, complete, and not misleading.'},
+
+{id:26,topic:'esg',type:'mc',text:'Investors increasingly want companies to disclose ESG data primarily because:',
+opts:['It helps companies avoid regulation entirely','It allows investors to assess non-financial risks alongside financial performance','It guarantees higher profits for investors','It eliminates competition between companies'],
+ans:1,exp:'ESG disclosure helps investors understand <strong>non-financial risks</strong> – such as environmental liabilities, governance failures, or social controversies – that can materially affect long-term returns.'},
+
+{id:27,topic:'esg',type:'tf',text:'ESG focuses only on environmental issues such as carbon emissions and climate change.',
+ans:false,exp:'<strong>False.</strong> ESG covers three dimensions: <strong>Environmental</strong> (e.g. climate, emissions), <strong>Social</strong> (e.g. diversity, labour rights), and <strong>Governance</strong> (e.g. board structure, transparency). All three are equally important.'},
+
+{id:28,topic:'esg',type:'mc',text:'A firm introduces flexible working, mental health support, and gender pay gap reporting. Which ESG dimension is primarily being addressed?',
+opts:['Governance','Environmental','Social','Financial'],
+ans:2,exp:'These are all <strong>Social</strong> (the S in ESG) initiatives – relating to how a company treats its workforce, communities, and broader stakeholders.'},
+
+{id:29,topic:'esg',type:'mc',text:'A company commits to switching all its logistics operations to electric vehicles to reduce its carbon footprint. Which ESG dimension does this primarily relate to?',
+opts:['Governance','Social','Financial','Environmental'],
+ans:3,exp:'Reducing carbon emissions and improving energy efficiency are <strong>Environmental</strong> (the E in ESG) actions – directly addressing a company\'s impact on the natural environment.'},
+
+{id:30,topic:'esg',type:'mc',text:'ESG can best be described as:',
+opts:['A purely ethical framework with no financial relevance','A replacement for traditional financial reporting','A tool that links corporate responsibility with long-term financial performance','A short-term marketing trend'],
+ans:2,exp:'ESG is now firmly embedded in investment analysis. It is best understood as a <strong>framework linking responsible business behaviour to long-term financial risk and performance</strong> – not just ethics or marketing.'},
+
+{id:31,topic:'esg',type:'mc',text:'Which of the following is a key criticism of ESG reporting frameworks?',
+opts:['ESG always improves short-term profit','ESG has no relevance to investors','ESG reporting lacks global standardisation, enabling inconsistency','ESG guarantees reduced risk for all companies'],
+ans:2,exp:'A major criticism is that ESG reporting is <strong>not fully standardised globally</strong>, meaning companies can choose frameworks that paint the most favourable picture – making cross-company comparison difficult.'},
+
+{id:32,topic:'esg',type:'mc',text:'A company can be highly profitable but still score poorly on ESG measures. Is this statement correct?',
+opts:['No – profitable companies always score well on ESG','Yes – profitability and ESG performance are measured independently','No – ESG scores directly predict profitability','Yes – but only for large companies'],
+ans:1,exp:'<strong>Yes.</strong> Financial profitability and ESG performance are <strong>separate measures</strong>. A company can generate high profits while having poor governance, high emissions, or poor working conditions.'},
+
+{id:33,topic:'esg',type:'mc',text:'Which ESG-related risk does independent assurance most directly help to reduce?',
+opts:['Currency risk','Liquidity risk','Credit risk','Greenwashing risk'],
+ans:3,exp:'Independent assurance over ESG disclosures primarily reduces <strong>greenwashing risk</strong> – the risk that companies make misleading claims about their environmental or social credentials without evidence.'},
+
+{id:34,topic:'esg',type:'mc',text:'ESG reporting is fully standardised globally, with all companies required to follow identical frameworks.',
+opts:['True','False'],
+ans:1,exp:'<strong>False.</strong> ESG reporting is <strong>not fully standardised globally</strong>. Multiple frameworks exist (GRI, TCFD, SASB, IFRS Sustainability Standards) and requirements vary by country, regulator, and stock exchange.'},
+
+{id:35,topic:'esg',type:'mc',text:'Which of the following is an example of the Environmental dimension of ESG?',
+opts:['Ensuring board transparency','Implementing a whistleblowing policy','Reducing water consumption in manufacturing','Publishing gender pay gap data'],
+ans:2,exp:'<strong>Reducing water consumption</strong> is an Environmental (E) initiative. Board transparency = Governance; whistleblowing policy = Governance; gender pay gap = Social.'},
+
+{id:36,topic:'esg',type:'mc',text:'In the context of Agency Theory applied to ESG, which of the following best describes a governance failure?',
+opts:['A company reduces its carbon emissions by 40%','Directors pursue personal interests rather than acting in shareholders\' interests','A company publishes detailed supply chain data','A company scores highly on social responsibility metrics'],
+ans:1,exp:'<strong>Governance failures</strong> in Agency Theory occur when directors (agents) act in their own interests rather than those of shareholders (principals) – for example, awarding excessive pay or concealing poor performance.'},
+
+{id:37,topic:'esg',type:'mc',text:'A company\'s ESG report is independently verified by a third party. What is this process called?',
+opts:['ESG auditing for tax purposes','ESG assurance','Financial statement consolidation','Internal control review'],
+ans:1,exp:'<strong>ESG assurance</strong> is the process of independent third-party verification of a company\'s ESG disclosures. It provides stakeholders with greater confidence in the reliability of non-financial information.'},
+
+{id:38,topic:'esg',type:'mc',text:'Which of the following ESG reporting frameworks is most closely associated with sector-specific sustainability accounting standards?',
+opts:['TCFD','GRI','SASB','UN SDGs'],
+ans:2,exp:'<strong>SASB (Sustainability Accounting Standards Board)</strong> develops industry-specific standards for disclosing financially material sustainability information. It is distinct from TCFD (climate focus) and GRI (broader stakeholder focus).'},
+
+{id:39,topic:'esg',type:'mc',text:'A firm improves executive pay disclosure and introduces shareholder voting on remuneration. Which ESG dimension is primarily strengthened?',
+opts:['Social','Environmental','Governance','Economic'],
+ans:2,exp:'Executive pay transparency and shareholder voting rights are <strong>Governance</strong> measures – they relate to how a company is directed, controlled, and held accountable to its owners.'},
+
+{id:40,topic:'esg',type:'mc',text:'Why might an investor prefer a company with a strong ESG rating over a financially similar competitor?',
+opts:['ESG-rated companies always pay higher dividends','Strong ESG suggests better risk management and long-term sustainability','ESG ratings replace the need for financial analysis','High ESG scores guarantee regulatory exemptions'],
+ans:1,exp:'Investors increasingly view strong ESG performance as a proxy for <strong>better risk management, stronger governance, and long-term resilience</strong> – making such companies potentially more attractive as long-term investments.'},
+
+// ─── FINTECH (41–60) ──────────────────────────────────────────────────────
+{id:41,topic:'fintech',type:'mc',text:'A key appeal of P2P lending platforms for borrowers compared to traditional banks is:',
+opts:['Slower processing with more paperwork','Mandatory in-person identity checks','Flexible, data-driven credit assessment with faster decisions','Guaranteed lower interest rates in all circumstances'],
+ans:2,exp:'<strong>P2P lending platforms</strong> use algorithms and alternative data for credit assessment, enabling <strong>faster, more flexible decisions</strong> – often benefiting borrowers who might be underserved by traditional banks.'},
+
+{id:42,topic:'fintech',type:'mc',text:'Open banking enables financial innovation primarily by:',
+opts:['Requiring all banks to close their physical branches','Allowing regulated third-party providers to access customer account data securely with consent','Removing all restrictions on how customer data is used','Eliminating the need for digital authentication'],
+ans:1,exp:'<strong>Open banking</strong> uses secure APIs to allow authorised third parties to access customer financial data (with consent), enabling new services like budgeting apps, comparison tools, and alternative lending products.'},
+
+{id:43,topic:'fintech',type:'mc',text:'Which of the following best describes a key characteristic of blockchain technology?',
+opts:['Centralised authority controls all data changes','Data is stored on a single secure server','Transactions are recorded across multiple distributed nodes','Records can be easily edited by any user'],
+ans:2,exp:'Blockchain uses a <strong>distributed ledger</strong> – transaction records are stored across many nodes simultaneously, making it highly transparent and resistant to tampering or fraud.'},
+
+{id:44,topic:'fintech',type:'mc',text:'Immutability in blockchain technology refers to:',
+opts:['The ability of any user to alter transaction records','The requirement for physical paper backups','The difficulty of altering or deleting data once it has been validated and added to the chain','The unlimited ability to add new blocks at any time'],
+ans:2,exp:'<strong>Immutability</strong> means that once data is validated and recorded on a blockchain, it becomes extremely difficult to alter or delete. This makes blockchain highly reliable for recording financial transactions.'},
+
+{id:45,topic:'fintech',type:'mc',text:'A company uses blockchain to create loan agreements that execute automatically when all agreed conditions are met. This is best described as:',
+opts:['Manual ledger reconciliation','BNPL financing','Telematics underwriting','Smart contract lending'],
+ans:3,exp:'<strong>Smart contracts</strong> are self-executing programs stored on a blockchain that automatically carry out agreed terms when predefined conditions are met – removing the need for intermediaries.'},
+
+{id:46,topic:'fintech',type:'mc',text:'Which FinTech model most directly challenges traditional credit scoring methods?',
+opts:['Contactless payment systems','Cryptocurrency exchanges','P2P lending platforms using alternative data','Traditional mortgage applications'],
+ans:2,exp:'<strong>P2P lending platforms</strong> use alternative data sources (e.g. social data, transaction history) and machine learning to assess creditworthiness, bypassing traditional credit scores that may exclude certain borrowers.'},
+
+{id:47,topic:'fintech',type:'mc',text:'Which of the following activities would most likely bring a FinTech platform under FCA regulation in the UK?',
+opts:['Building a website about financial news','Writing blog posts about investment strategies','Offering consumer credit or investment advice to customers','Publishing a financial glossary for students'],
+ans:2,exp:'The <strong>FCA (Financial Conduct Authority)</strong> regulates firms that carry out regulated financial activities – including providing consumer credit, investment advice, arranging insurance, and payment services.'},
+
+{id:48,topic:'fintech',type:'mc',text:'A platform connects individual lenders with small businesses seeking loans, uses algorithms to assess risk, and does not take deposits. Which UK regulator is most likely to oversee it?',
+opts:['Bank of England','PRA (Prudential Regulation Authority)','ICO (Information Commissioner\'s Office)','FCA (Financial Conduct Authority)'],
+ans:3,exp:'The <strong>FCA</strong> oversees consumer-facing financial services including P2P lending. The PRA regulates deposit-taking institutions; the ICO handles data privacy; the Bank of England has macroprudential oversight.'},
+
+{id:49,topic:'fintech',type:'mc',text:'A digital platform allows a small business owner to raise £150,000 from 500 individual investors who each receive a small shareholding. This best describes:',
+opts:['P2P lending','InsurTech pricing','Equity crowdfunding','Open banking'],
+ans:2,exp:'<strong>Equity crowdfunding</strong> involves raising capital from many small investors in exchange for equity (shares) in the company. P2P lending involves debt, not equity.'},
+
+{id:50,topic:'fintech',type:'mc',text:'Buy Now Pay Later (BNPL) services are a form of FinTech that primarily:',
+opts:['Allow consumers to defer payment, usually interest-free, at the point of purchase','Replace all traditional banking services for consumers','Use blockchain to secure every transaction','Provide long-term mortgage financing'],
+ans:0,exp:'<strong>BNPL</strong> services allow consumers to purchase goods immediately and pay in instalments, typically interest-free if paid on time. They have grown rapidly in e-commerce and raised regulatory scrutiny around consumer protection.'},
+
+{id:51,topic:'fintech',type:'mc',text:'Platform-based financial models are regulated based on:',
+opts:['The technology they use rather than their activities','The size of their headquarters','The activities they perform rather than the technology they use','Whether they are listed on a stock exchange'],
+ans:2,exp:'UK financial regulation is <strong>activity-based</strong> – it focuses on what a firm does (e.g. lending, advising, dealing) rather than what technology it uses. This ensures FinTech and traditional firms are treated consistently.'},
+
+{id:52,topic:'fintech',type:'mc',text:'The collaborative economy in financial services is primarily enabled by:',
+opts:['Central government funding and control','Mandatory reliance on high-street banks','Reduced internet access','Digital platforms that facilitate peer-to-peer exchange of financial services'],
+ans:3,exp:'The <strong>collaborative (or sharing) economy</strong> in finance is made possible by digital platforms that connect individuals or businesses directly, enabling lending, investment, and insurance without traditional intermediaries.'},
+
+{id:53,topic:'fintech',type:'mc',text:'A company moves its entire finance function to a cloud-based platform. Which is the most likely operational benefit?',
+opts:['Increased manual approval layers and slower reporting','Reduced ability to collaborate across departments','Enhanced integration and real-time financial reporting','Greater reliance on physical document storage'],
+ans:2,exp:'Cloud-based finance platforms enable <strong>real-time data access, integration across systems, and remote collaboration</strong> – significantly improving efficiency and the speed of financial decision-making.'},
+
+{id:54,topic:'fintech',type:'mc',text:'Automated financial workflows primarily improve operations by:',
+opts:['Increasing the number of manual approval steps','Eliminating all human decision-making entirely','Reducing processing time and minimising error rates','Preventing system integration with other platforms'],
+ans:2,exp:'Automation in financial operations reduces repetitive manual tasks, which <strong>lowers error rates and processing time</strong> – freeing staff for higher-value analytical work. It does not eliminate human judgement entirely.'},
+
+{id:55,topic:'fintech',type:'mc',text:'A major advantage of equity crowdfunding platforms for entrepreneurs is:',
+opts:['Access to a large pool of investors with lower barriers to entry than traditional fundraising','Guaranteed funding regardless of the business idea','No need to give up any ownership of the business','Avoidance of all financial regulation'],
+ans:0,exp:'<strong>Crowdfunding platforms</strong> lower the barriers to raising capital by giving entrepreneurs access to thousands of potential investors digitally. However, equity is given up in return and regulatory requirements still apply.'},
+
+{id:56,topic:'fintech',type:'mc',text:'Which of the following statements about P2P lending platforms is most accurate?',
+opts:['They match individual lenders with borrowers directly without using a central bank','They guarantee all loans are risk-free for lenders','They require extensive in-person credit checks','They are always unregulated'],
+ans:0,exp:'<strong>P2P lending</strong> platforms directly connect individual lenders with borrowers, bypassing traditional banks. Loans carry risk for lenders, credit checks are algorithm-based, and platforms are increasingly regulated by the FCA.'},
+
+{id:57,topic:'fintech',type:'mc',text:'InsurTech refers to technology innovation applied specifically to:',
+opts:['Investment banking and trading','The insurance industry, including pricing and claims','Consumer credit and BNPL','Government tax collection'],
+ans:1,exp:'<strong>InsurTech</strong> applies technology – such as telematics (e.g. black-box car insurance), AI claims processing, and big data pricing – to transform the insurance industry.'},
+
+{id:58,topic:'fintech',type:'mc',text:'Which of the following correctly describes a key difference between blockchain and traditional databases?',
+opts:['Traditional databases are distributed; blockchain is centralised','Blockchain requires a single trusted authority to validate records','Blockchain stores records across multiple nodes with no single point of control','Both are identical in structure and governance'],
+ans:2,exp:'The key difference is <strong>decentralisation</strong>: blockchain distributes records across many nodes, removing the need for a central trusted authority. Traditional databases typically rely on a centralised administrator.'},
+
+{id:59,topic:'fintech',type:'mc',text:'A FinTech startup offers motor insurance priced based on real-time driving behaviour tracked via a smartphone app. This is an example of:',
+opts:['Open banking','Smart contract lending','Telematics-based InsurTech pricing','Equity crowdfunding'],
+ans:2,exp:'<strong>Telematics</strong> uses technology to monitor behaviour (e.g. driving speed, braking) in real time. When used in insurance pricing, it enables more personalised, risk-reflective premiums – a core InsurTech application.'},
+
+{id:60,topic:'fintech',type:'mc',text:'Which of the following statements is true about open banking in the UK?',
+opts:['Open banking requires banks to share all customer data with any company that requests it','Open banking allows regulated third parties to access data with the explicit consent of the customer','Open banking eliminates the need for any customer authentication','Open banking was introduced to help banks increase profits'],
+ans:1,exp:'<strong>UK Open Banking</strong> is built on the principle of <strong>customer consent</strong>. Regulated third parties can only access customer data if the customer explicitly authorises it, with robust security standards (e.g. Strong Customer Authentication) in place.'},
+
+// ─── NPV & PAYBACK (61–75) ────────────────────────────────────────────────
+{id:61,topic:'npv',type:'mc',text:'An investment costs £8,000. The total present value of its future cash flows is £9,500. What is the NPV?',
+opts:['–£8,000','£9,500','£1,500','–£1,500'],
+ans:2,exp:'NPV = Total PV of inflows – Initial Investment = £9,500 – £8,000 = <strong>£1,500</strong>. A positive NPV indicates the project creates value and should generally be accepted.'},
+
+{id:62,topic:'npv',type:'mc',text:'An investment of £15,000 generates the following annual cash inflows: Year 1: £5,000, Year 2: £6,000, Year 3: £5,000, Year 4: £4,000. When does payback occur?',
+opts:['End of Year 2','During Year 3','During Year 4','End of Year 4'],
+ans:1,exp:'Cumulative: Y1 £5,000, Y2 £11,000, Y3 £16,000. The £15,000 investment is recovered <strong>during Year 3</strong> (after £4,000 of the Year 3 inflow). Specifically 2 years + (£4,000/£5,000) = 2.8 years.'},
+
+{id:63,topic:'npv',type:'mc',text:'Two competing projects have identical payback periods of 3 years. Project X has an NPV of £12,000; Project Y has an NPV of £7,000. Which should be chosen?',
+opts:['Project Y – lower NPV means lower risk','Either – payback is all that matters','Project X – higher NPV creates more value','The shorter-lived project regardless of NPV'],
+ans:2,exp:'When payback periods are equal, <strong>NPV should be the deciding factor</strong>. Project X (NPV £12,000) creates more value for the business than Project Y (NPV £7,000) and should be selected.'},
+
+{id:64,topic:'npv',type:'mc',text:'If the discount rate used in an NPV calculation increases significantly, what will generally happen to the NPV?',
+opts:['NPV will increase','NPV will remain unchanged','NPV will double','NPV will decrease'],
+ans:3,exp:'Higher discount rates reduce the <strong>present value</strong> of future cash flows (they are discounted more heavily), which lowers NPV. This reflects the higher cost of capital and greater required return.'},
+
+{id:65,topic:'npv',type:'mc',text:'A business prepares an NPV analysis using overly optimistic revenue forecasts. What is the likely impact on the calculated NPV?',
+opts:['NPV will be underestimated','NPV will be zero','NPV will be overestimated','NPV will be unaffected'],
+ans:2,exp:'Overly optimistic forecasts inflate projected cash inflows, which <strong>overstates NPV</strong>. This can lead to poor investment decisions – accepting projects that would not actually create value under realistic assumptions.'},
+
+{id:66,topic:'npv',type:'mc',text:'Which is the most important factor when assessing NPV?',
+opts:['The manager\'s personal opinion about the project','Accounting profit for the first year','The timing and magnitude of actual cash flows','The speed at which the investment is repaid'],
+ans:2,exp:'NPV is based on <strong>discounted cash flows</strong> – the actual amounts and timing of cash in and out. Accounting profit, management opinion, and payback speed are secondary in NPV analysis.'},
+
+{id:67,topic:'npv',type:'mc',text:'Which of the following is NOT a valid reason to reject a project that has a positive NPV?',
+opts:['The project conflicts with the company\'s long-term strategy','The company lacks the funding to finance it','The positive NPV creates value for shareholders','Risk levels are unacceptably high'],
+ans:2,exp:'<strong>Positive value creation</strong> (positive NPV) is actually a reason TO accept a project, not reject it. Strategic misalignment, funding constraints, and unacceptable risk are all legitimate grounds for rejection.'},
+
+{id:68,topic:'npv',type:'mc',text:'An investment costs £10,000. Annual inflows: Year 1: £3,000; Year 2: £4,000; Year 3: £4,000; Year 4: £2,000. When does payback occur?',
+opts:['End of Year 2','During Year 3','During Year 4','End of Year 3'],
+ans:1,exp:'Cumulative: Y1 = £3,000; Y2 = £7,000; Y3 = £11,000. The £10,000 is recovered <strong>during Year 3</strong> (after £3,000 of the Year 3 inflow). Payback = 2 + (£3,000/£4,000) = 2.75 years.'},
+
+{id:69,topic:'npv',type:'mc',text:'What does the payback period method measure?',
+opts:['The total profit generated by an investment over its life','How quickly the initial investment is recovered from cash inflows','The present value of all future cash flows','The rate of return required by investors'],
+ans:1,exp:'The <strong>payback period</strong> calculates how long it takes to recover the initial investment from the project\'s net cash inflows. It is simple but ignores cash flows beyond the payback point and the time value of money.'},
+
+{id:70,topic:'npv',type:'mc',text:'NPV = £0 for a project. What does this indicate?',
+opts:['The project should definitely be rejected','The project exactly meets the required rate of return – breaking even on a discounted basis','The project generates no cash flows','The project\'s payback period is infinite'],
+ans:1,exp:'An NPV of zero means the project generates returns <strong>exactly equal to the discount rate</strong> (the minimum required return). It breaks even on a risk-adjusted basis – management may still accept or reject based on strategic factors.'},
+
+{id:71,topic:'npv',type:'mc',text:'Investment = £6,000. Total PV of inflows = £6,000. What is the NPV and what should management do?',
+opts:['NPV = £6,000 – accept immediately','NPV = £0 – accept or reject based on strategic factors','NPV = –£6,000 – reject immediately','NPV = £12,000 – strong buy'],
+ans:1,exp:'NPV = £6,000 – £6,000 = <strong>£0</strong>. The project just meets the cost of capital. Management would typically be indifferent but may proceed if there are strategic reasons, since it does not destroy value.'},
+
+{id:72,topic:'npv',type:'mc',text:'Which of the following is a key limitation of the payback period as an investment appraisal method?',
+opts:['It is too mathematically complex for most businesses','It ignores cash flows that occur after the payback point','It accounts for the time value of money','It measures total profitability of the investment'],
+ans:1,exp:'The payback period <strong>ignores all cash flows after the investment is recovered</strong>. A project could have a quick payback but poor long-term returns, making it a poor sole basis for investment decisions.'},
+
+{id:73,topic:'npv',type:'mc',text:'What is the main advantage of NPV over the payback period method?',
+opts:['NPV is simpler to calculate','NPV ignores risk','NPV accounts for the time value of money and all cash flows over the project\'s life','NPV is not influenced by discount rates'],
+ans:2,exp:'<strong>NPV</strong> accounts for the time value of money (by discounting cash flows) and considers ALL cash flows over the project\'s entire life. This makes it a more comprehensive and theoretically sound appraisal method.'},
+
+{id:74,topic:'npv',type:'mc',text:'Investment = £5,000. Total PV of future inflows = £6,000. What is the NPV?',
+opts:['–£1,000','£6,000','£5,000','£1,000'],
+ans:3,exp:'NPV = Total PV – Investment = £6,000 – £5,000 = <strong>£1,000</strong>. The positive NPV means the project creates £1,000 of value above the required return and should be accepted.'},
+
+{id:75,topic:'npv',type:'mc',text:'A project with a positive NPV should always be accepted. Is this statement fully accurate?',
+opts:['Yes – positive NPV always means proceed','No – positive NPV is necessary but other factors such as strategic fit, risk, and funding availability must also be considered','No – only payback period determines acceptance','Yes – NPV is the only relevant decision criterion'],
+ans:1,exp:'While a <strong>positive NPV</strong> is a strong indicator of value creation, investment decisions also require consideration of <strong>strategic alignment, funding constraints, risk tolerance, and opportunity cost</strong>.'},
+
+// ─── FINANCIAL STATEMENTS (76–100) ────────────────────────────────────────
+{id:76,topic:'statements',type:'mc',text:'Which financial statement is most useful for answering the question: "How did the business perform over the past year?"',
+opts:['Balance sheet','Cash flow statement','Income statement (profit & loss account)','Statement of changes in equity'],
+ans:2,exp:'The <strong>income statement</strong> (profit & loss account) records revenues, costs, and profit over a defined period. It directly answers questions about financial performance during that period.'},
+
+{id:77,topic:'statements',type:'mc',text:'Which financial statement is most directly useful for assessing a company\'s short-term liquidity position?',
+opts:['Income statement','Statement of comprehensive income','Cash flow statement','Balance sheet'],
+ans:2,exp:'The <strong>cash flow statement</strong> shows actual cash movements – specifically operating, investing, and financing cash flows. It reveals whether the business is generating sufficient cash to meet its obligations.'},
+
+{id:78,topic:'statements',type:'mc',text:'Which combination of financial statements best supports assessment of long-term financial stability?',
+opts:['Balance sheet alone','Income statement alone','Cash flow statement alone','All three statements together'],
+ans:3,exp:'<strong>All three statements together</strong> give the fullest picture. The balance sheet shows financial position; the income statement shows profitability; the cash flow statement reveals cash generation – each answers different questions.'},
+
+{id:79,topic:'statements',type:'mc',text:'Why must financial statements be read together rather than in isolation?',
+opts:['Because regulations legally require it in all cases','Because each statement answers different business questions and together they give a complete picture','Because individual statements always contain errors','Because only accountants can interpret them individually'],
+ans:1,exp:'Each statement reveals different aspects: <strong>profitability, financial position, and cash generation</strong>. Reading them in isolation risks missing critical information – e.g. a profitable company could still have a cash crisis.'},
+
+{id:80,topic:'statements',type:'mc',text:'The primary purpose of financial statements is to:',
+opts:['Record every daily business transaction in detail','Calculate the company\'s tax liability','Replace internal management reports','Provide decision-useful information to internal and external stakeholders'],
+ans:3,exp:'Financial statements are prepared to provide <strong>decision-useful information</strong> to a range of stakeholders – including investors, lenders, employees, and regulators – enabling informed economic decisions.'},
+
+{id:81,topic:'statements',type:'mc',text:'On a balance sheet, assets represent:',
+opts:['Cash only held in the bank','Amounts owed to trade suppliers','Resources controlled by the business that are expected to provide future economic benefits','Contributions made by shareholders'],
+ans:2,exp:'Assets are <strong>resources controlled by the business</strong> (e.g. machinery, inventory, cash, receivables) from which future economic benefits are expected to flow. They are not limited to cash alone.'},
+
+{id:82,topic:'statements',type:'mc',text:'A five-year bank loan taken out to finance a new warehouse should be classified on the balance sheet under:',
+opts:['Current liabilities','Equity','Expenses','Non-current liabilities'],
+ans:3,exp:'Liabilities due beyond 12 months are classified as <strong>non-current (long-term) liabilities</strong>. A five-year bank loan clearly falls into this category as it will not be repaid within the current year.'},
+
+{id:83,topic:'statements',type:'mc',text:'Equity on a company\'s balance sheet represents:',
+opts:['Total cash generated by operations during the year','Annual profit only','Total liabilities of the business','The owners\' residual interest – what belongs to shareholders after all liabilities are deducted'],
+ans:3,exp:'<strong>Equity</strong> = Assets – Liabilities. It represents the owners\' (shareholders\') residual claim on the business, comprising share capital, retained earnings, and other reserves.'},
+
+{id:84,topic:'statements',type:'mc',text:'Why is the Notes section of financial statements considered critical for advanced financial analysis?',
+opts:['It provides entertaining background about the company\'s history','It contains essential context, accounting policies, and detailed breakdowns not visible in headline figures','It summarises market news and competitor data','It is optional supplementary reading and rarely relevant'],
+ans:1,exp:'The <strong>Notes</strong> provide essential detail including accounting policies, assumptions, contingent liabilities, debt maturity profiles, and segment data. Without them, headline figures can be misleading or misunderstood.'},
+
+{id:85,topic:'statements',type:'mc',text:'Financial statements always provide a complete picture of a company\'s financial position and performance.',
+opts:['True','False'],
+ans:1,exp:'<strong>False.</strong> Financial statements have limitations. They do not capture intangible factors like brand strength, employee talent, or customer loyalty. They also rely on estimates and can be subject to management judgement.'},
+
+{id:86,topic:'statements',type:'mc',text:'A company reports strong profits but the cash flow statement shows significant negative operating cash flow. What does this most likely indicate?',
+opts:['The company has excellent liquidity','Profit has been reported but cash has not yet been collected – possible working capital problems','The company should increase its dividend','The income statement contains errors'],
+ans:1,exp:'Profit and cash are not the same. A business can be <strong>profitable but cash poor</strong> if customers pay slowly, inventory builds up, or suppliers are paid quickly. This is a critical liquidity risk – profitable companies can still become insolvent.'},
+
+{id:87,topic:'statements',type:'mc',text:'Which financial statement shows the company\'s financial position at a specific point in time?',
+opts:['Income statement','Cash flow statement','Statement of changes in equity','Balance sheet (Statement of Financial Position)'],
+ans:3,exp:'The <strong>balance sheet</strong> is a snapshot of the company\'s assets, liabilities, and equity at a <strong>specific date</strong>. Unlike the income statement and cash flow statement, it is a point-in-time measure, not a period measure.'},
+
+{id:88,topic:'statements',type:'mc',text:'Depreciation on a non-current asset is charged on the income statement as:',
+opts:['A long-term liability','Revenue','An operating expense','Equity'],
+ans:2,exp:'<strong>Depreciation</strong> is the systematic allocation of an asset\'s cost over its useful life. It is charged as an <strong>operating expense</strong> on the income statement, reducing profit. It is a non-cash charge.'},
+
+{id:89,topic:'statements',type:'mc',text:'A company\'s auditor issues the following opinion: "We were unable to obtain sufficient appropriate audit evidence to provide a basis for an audit opinion." What type of opinion is this?',
+opts:['Qualified opinion','Emphasis of matter','Adverse opinion','Disclaimer of opinion'],
+ans:3,exp:'A <strong>disclaimer of opinion</strong> is issued when auditors cannot obtain sufficient evidence to form any opinion. It is the most serious type of audit limitation and signals significant concerns about the reliability of the financial statements.'},
+
+{id:90,topic:'statements',type:'mc',text:'Which of the following would be classified as a current asset on the balance sheet?',
+opts:['Factory building owned by the business','Long-term investment in another company','Trade receivables (money owed by customers)','10-year bank loan'],
+ans:2,exp:'<strong>Trade receivables</strong> (amounts owed by customers, typically due within 30–90 days) are a <strong>current asset</strong>. Current assets are expected to be converted to cash within 12 months. Buildings and long-term investments are non-current assets.'},
+
+{id:91,topic:'statements',type:'mc',text:'Which user of financial statements is likely most concerned with a company\'s ability to generate sufficient cash to repay borrowings?',
+opts:['Employees','Customers','Lenders (creditors)','Suppliers of raw materials'],
+ans:2,exp:'<strong>Lenders</strong> (banks, bondholders) are primarily concerned with whether the company can generate enough cash to service debt (interest) and repay principal. They focus on liquidity, cash flow, and solvency ratios.'},
+
+{id:92,topic:'statements',type:'mc',text:'What does the Statement of Changes in Equity typically show?',
+opts:['Daily cash receipts and payments','Revenue earned during the period','Movements in equity balances including profit retained, dividends paid, and new share issues','A list of all assets and liabilities'],
+ans:2,exp:'The <strong>Statement of Changes in Equity</strong> reconciles the opening and closing equity balance by showing: profit for the period, dividends paid to shareholders, new shares issued, and other comprehensive income items.'},
+
+{id:93,topic:'statements',type:'mc',text:'A profitable company can still fail primarily because of:',
+opts:['High depreciation charges','Aggressive marketing spend','Lack of sufficient cash to meet obligations when they fall due','Low taxation payments'],
+ans:2,exp:'<strong>Insolvency</strong> occurs when a company cannot pay its debts as they fall due – even if it is profitable on paper. Cash flow management is critical: profit is an accounting concept, but <strong>cash is what pays the bills</strong>.'},
+
+{id:94,topic:'statements',type:'mc',text:'Under the UK Companies Act 2006, which piece of legislation forms the foundation of financial reporting obligations for companies?',
+opts:['The Fraud Act 2006','The Financial Services Act 2012','The Companies Act 2006','The Public Interest Disclosure Act 1998'],
+ans:2,exp:'The <strong>Companies Act 2006</strong> is the primary legislation governing company law in the UK, including obligations to prepare, file, and audit financial statements. It sets the legal foundation for corporate financial reporting.'},
+
+{id:95,topic:'statements',type:'mc',text:'Which of the following best describes the purpose of comparative (benchmarking) analysis in financial analysis?',
+opts:['To calculate a company\'s return on equity','To express all items as a percentage of a single base figure','To compare a company\'s financial performance against competitors or industry standards to identify strengths and weaknesses','To assess the company\'s short-term liquidity'],
+ans:2,exp:'<strong>Benchmarking</strong> involves comparing a company\'s ratios and performance against those of competitors or industry averages. The goal is to <strong>identify areas for improvement</strong> and understand relative competitive position.'},
+
+// ─── DATA & SOURCES (96–115) ──────────────────────────────────────────────
+{id:96,topic:'data',type:'mc',text:'Which of the following best describes a primary source of financial data?',
+opts:['A market summary published by Bloomberg','Analyst commentary on a financial news website','Aggregated stock data from Yahoo Finance','A company\'s own annual report and accounts'],
+ans:3,exp:'A <strong>primary source</strong> is original, first-hand data produced directly by the company itself – such as its annual report, regulatory filings, or press releases. Secondary sources aggregate or interpret primary data.'},
+
+{id:97,topic:'data',type:'mc',text:'Which of the following is a secondary source of financial data?',
+opts:['A company\'s audited annual report','Companies House annual accounts filing','A regulatory announcement published on the London Stock Exchange','An article in the Financial Times summarising a company\'s results'],
+ans:3,exp:'The <strong>Financial Times</strong> is a secondary source – it reports on and interprets primary data produced by companies. Annual reports, Companies House filings, and stock exchange announcements are primary sources.'},
+
+{id:98,topic:'data',type:'mc',text:'Which resource provides comprehensive macroeconomic data including interest rate decisions and inflation figures in the UK?',
+opts:['SEC EDGAR','Companies House','London Stock Exchange','Office for National Statistics (ONS)'],
+ans:3,exp:'The <strong>ONS (Office for National Statistics)</strong> is the UK\'s national statistics agency, providing authoritative macroeconomic data including GDP, inflation (CPI/RPI), employment, and interest rate context.'},
+
+{id:99,topic:'data',type:'mc',text:'Which of the following is most likely to be found in a Companies House filing?',
+opts:['Real-time share prices','Futures contract data','Forecasted earnings for the next five years','Director appointments and annual accounts'],
+ans:3,exp:'<strong>Companies House</strong> holds statutory filings for UK companies, including annual accounts, confirmation statements, director appointments, and changes to company structure. It does not publish forecasts or real-time market data.'},
+
+{id:100,topic:'data',type:'mc',text:'Which source typically provides the most accurate and authoritative information about a specific company\'s financial performance?',
+opts:['Social media posts about the company','Investment advertisements','Financial blogs and opinion pieces','The company\'s primary financial statements (annual report)'],
+ans:3,exp:'<strong>Primary financial statements</strong> are the most authoritative source of company financial data. They are prepared in accordance with accounting standards, independently audited, and filed with regulators.'},
+
+{id:101,topic:'data',type:'mc',text:'Qualitative financial data includes:',
+opts:['Earnings per share (EPS) ratios','Dividend yield percentages','Revenue figures in pounds sterling','Management commentary on strategic risks'],
+ans:3,exp:'<strong>Qualitative data</strong> is descriptive and non-numerical – such as management commentary, audit opinions, risk descriptions, and strategic narratives. Numbers like EPS, dividends, and revenue are quantitative.'},
+
+{id:102,topic:'data',type:'mc',text:'Quantitative financial data includes:',
+opts:['Auditor\'s narrative opinion','CEO\'s strategic outlook statement','Dividend yield and earnings per share','Industry commentary from analysts'],
+ans:2,exp:'<strong>Quantitative data</strong> is numerical and measurable – such as revenue, profit, EPS, and dividend yield. Narratives, opinions, and commentaries are qualitative data.'},
+
+{id:103,topic:'data',type:'mc',text:'Why might two different secondary sources show slightly different EPS figures for the same company?',
+opts:['One must be fraudulent','EPS is a subjective figure with no fixed calculation','Data vendors may apply different adjustments, timing of updates, or rounding conventions','One uses American English spelling'],
+ans:2,exp:'Secondary data providers (e.g. Bloomberg, Refinitiv) may apply <strong>different adjustments</strong> (e.g. for exceptional items), have different update cycles, or use varying methodologies – resulting in small differences even for the same underlying data.'},
+
+{id:104,topic:'data',type:'mc',text:'What should be the first step when validating financial data from an unfamiliar source?',
+opts:['Immediately publish it in your analysis','Calculate financial ratios from it','Compare figures with others without considering context','Verify the credibility and reliability of the source'],
+ans:3,exp:'The <strong>first step in validation</strong> is always to check the source. Is it primary or secondary? Is it audited? Is it authoritative? Only after establishing source credibility should figures be used in analysis.'},
+
+{id:105,topic:'data',type:'mc',text:'Which factor most directly affects the credibility of financial information?',
+opts:['The length of the financial report','The company\'s share price performance','The source of the information and whether it has been independently verified','The size of the company'],
+ans:2,exp:'The <strong>source</strong> is the primary determinant of credibility. Audited primary statements from a regulated source are highly credible; social media posts or unverified blogs are not. Independent verification significantly enhances reliability.'},
+
+{id:106,topic:'data',type:'mc',text:'A financial analyst is evaluating a company\'s solvency. Which source provides the most robust information?',
+opts:['News headlines about the company','Instagram posts by company directors','Statement of financial position plus notes disclosing debt terms and maturity profiles','Blog analysis from an unverified website'],
+ans:2,exp:'The <strong>balance sheet plus notes</strong> provides the most detailed and reliable picture of solvency – showing total debt, maturity dates, interest obligations, and covenants. These are primary, audited documents.'},
+
+{id:107,topic:'data',type:'mc',text:'SEC EDGAR is a database primarily used to access:',
+opts:['UK Companies House filings','ONS macroeconomic statistics','Financial filings of US-listed public companies','Real-time commodity prices'],
+ans:2,exp:'<strong>SEC EDGAR</strong> (Electronic Data Gathering, Analysis, and Retrieval) is the US Securities and Exchange Commission\'s database of mandatory filings (e.g. 10-K annual reports) for US-listed companies.'},
+
+{id:108,topic:'data',type:'mc',text:'An analyst relies heavily on management\'s strategic commentary and auditor narrative reports. This type of information is best described as:',
+opts:['Quantitative data','Primary numerical data','Qualitative data','Secondary market data'],
+ans:2,exp:'Management commentary, auditor narratives, and strategic reports are <strong>qualitative data</strong> – descriptive, non-numerical information that provides context, judgement, and explanation around quantitative figures.'},
+
+{id:109,topic:'data',type:'mc',text:'Which of the following best describes "information asymmetry" in financial reporting?',
+opts:['When two companies report different profits for the same period','When the UK and other countries use different accounting standards','When directors have significantly more information about the company\'s true financial position than external stakeholders who rely on its reports','When auditors disagree with management\'s figures'],
+ans:2,exp:'<strong>Information asymmetry</strong> arises because directors manage the business day-to-day and have full internal information, while shareholders and creditors must rely on published reports. This creates a potential for misrepresentation – hence why audits and regulation matter.'},
+
+{id:110,topic:'data',type:'mc',text:'Analysts should consider both quantitative and qualitative information when evaluating a company\'s credibility.',
+opts:['True','False'],
+ans:0,exp:'<strong>True.</strong> Numbers alone can mislead. Qualitative information – such as governance quality, management tone, and audit opinions – provides essential context for interpreting quantitative financial data accurately.'},
+
+{id:111,topic:'data',type:'mc',text:'Which of the following is an indicator that financial data is likely to be credible?',
+opts:['The data appears on a personal finance blog','The data has been shared widely on social media','Word-of-mouth from industry contacts','The financial statements have been independently audited by a registered auditor'],
+ans:3,exp:'<strong>Independent auditing</strong> by a registered auditor provides the highest level of assurance on financial statement reliability. Other sources – blogs, social media, word-of-mouth – lack independent verification.'},
+
+{id:112,topic:'data',type:'mc',text:'Time-series analysis in financial analysis involves:',
+opts:['Comparing a company\'s ratios against a competitor at a single point in time','Expressing every item as a percentage of total assets','Tracking a company\'s own financial performance across multiple periods to identify trends','Using only quantitative data to assess performance'],
+ans:2,exp:'<strong>Time-series analysis</strong> tracks a single company\'s performance over multiple periods, allowing identification of trends, cycles, and improvements or deteriorations. Benchmarking (cross-sectional) compares across companies at one point.'},
+
+{id:113,topic:'data',type:'mc',text:'Which of the following statements about FRS 102 is correct?',
+opts:['FRS 102 applies to all UK companies without exception','FRS 102 applies to micro-entities with turnover below £632,000','FRS 102 applies to UK companies listed on the London Stock Exchange','FRS 102 applies primarily to medium and large private UK companies not listed on a stock exchange'],
+ans:3,exp:'<strong>FRS 102</strong> (Financial Reporting Standard 102) is the main UK GAAP standard for medium and large private companies. Listed UK companies use IFRS; micro-entities may use FRS 105.'},
+
+{id:114,topic:'data',type:'mc',text:'Since Brexit, the UK automatically adopts all new IFRS standards as issued by the IASB (International Accounting Standards Board).',
+opts:['True','False'],
+ans:1,exp:'<strong>False.</strong> Since Brexit, the UK has its own endorsement process via the UK Endorsement Board (UKEB). New IFRS standards must be separately endorsed for use in the UK and may differ from EU-adopted IFRS.'},
+
+{id:115,topic:'data',type:'mc',text:'Which of the following correctly describes "benchmarking" as an analytical method?',
+opts:['Tracking a firm\'s own ratios over time to identify trends','Expressing each income statement item as a percentage of revenue','Comparing a firm\'s ratio values to those of key competitors or industry norms to identify areas for improvement','Calculating NPV using industry-average discount rates'],
+ans:2,exp:'<strong>Benchmarking</strong> compares a firm\'s performance ratios against those of competitors or sector averages. Its primary purpose is to <strong>identify relative strengths and weaknesses</strong> and inform strategic improvement.'},
+
+// ─── FRAUD & LAW (116–130) ────────────────────────────────────────────────
+{id:116,topic:'fraud',type:'mc',text:'Under the Fraud Act 2006, which of the following is NOT one of the three main fraud offences?',
+opts:['Fraud by false representation','Fraud by failing to disclose information','Fraud by abuse of position','Fraud by negligent accounting'],
+ans:3,exp:'The Fraud Act 2006 defines three offences: <strong>(1) Fraud by false representation, (2) Fraud by failing to disclose information, (3) Fraud by abuse of position</strong>. "Negligent accounting" is not a fraud offence under this Act.'},
+
+{id:117,topic:'fraud',type:'mc',text:'Which of the following is NOT one of the three elements of Cressey\'s Fraud Triangle?',
+opts:['Pressure (motivation)','Opportunity','Rationalisation','Reward'],
+ans:3,exp:'Cressey\'s <strong>Fraud Triangle</strong> consists of three elements: <strong>Pressure</strong> (motivation), <strong>Opportunity</strong> (ability to commit fraud), and <strong>Rationalisation</strong> (justifying the behaviour). "Reward" is not a named element.'},
+
+{id:118,topic:'fraud',type:'mc',text:'In the Patisserie Valerie accounting fraud case, which two links in the Accountability Chain failed most directly?',
+opts:['Legal Duty and Audit (preparation of accounts and independent verification)','Disclosure and Consequences','Preparation and Consequences','Legal Duty and Disclosure'],
+ans:0,exp:'The Finance Director falsified bank statements (<strong>Legal Duty / Preparation failure</strong>) and Grant Thornton failed to independently verify them (<strong>Audit failure</strong>). Both the preparer and the auditor failed in their accountability roles.'},
+
+{id:119,topic:'fraud',type:'mc',text:'In Agency Theory, who are the "principals" in a publicly listed company?',
+opts:['The external auditors','The board of directors','The senior management team','The company\'s shareholders'],
+ans:3,exp:'In Agency Theory, <strong>shareholders are the principals</strong> – they own the company. Directors and managers are the <strong>agents</strong> appointed to run it on their behalf. The core problem is ensuring agents act in principals\' interests.'},
+
+{id:120,topic:'fraud',type:'mc',text:'Which piece of UK legislation is specifically designed to protect employees who report wrongdoing in the workplace?',
+opts:['Companies Act 2006','Fraud Act 2006','Public Interest Disclosure Act 1998','Financial Services Act 2012'],
+ans:2,exp:'The <strong>Public Interest Disclosure Act 1998</strong> (PIDA) protects "whistleblowers" – employees who report illegal activity, fraud, health and safety failures, or other wrongdoing in the public interest.'},
+
+{id:121,topic:'fraud',type:'mc',text:'Fraud by false representation under the Fraud Act 2006 occurs when a person:',
+opts:['Makes a statement knowing it to be untrue or misleading with intent to gain or cause loss','Accidentally makes an error in their financial records','Fails to submit tax returns on time','Disagrees with an auditor\'s opinion'],
+ans:0,exp:'<strong>Fraud by false representation</strong> involves knowingly or recklessly making a false or misleading statement with the intent to make a gain or cause a loss to another. Intent is a key element.'},
+
+{id:122,topic:'fraud',type:'mc',text:'Which of the following best describes the "opportunity" element of the Fraud Triangle?',
+opts:['The financial pressure that motivates the individual to commit fraud','The mental justification used by the fraudster','The conditions that allow fraud to occur, such as weak internal controls or lack of oversight','The reward the fraudster expects to receive'],
+ans:2,exp:'<strong>Opportunity</strong> in the Fraud Triangle refers to the circumstances that make it possible to commit fraud – typically weak controls, lack of supervision, or access to systems/assets. Strong internal controls reduce opportunity.'},
+
+{id:123,topic:'fraud',type:'mc',text:'An auditor issues an adverse audit opinion on a company\'s financial statements. What does this mean?',
+opts:['The auditor is unable to form any opinion due to insufficient evidence','The auditor found minor issues but overall is satisfied','The financial statements are materially misstated and do not give a true and fair view','The auditor recommends changes to accounting policy'],
+ans:2,exp:'An <strong>adverse opinion</strong> is the most negative audit outcome. It means the auditor concludes the financial statements contain material misstatements and do <strong>not</strong> give a true and fair view of the company\'s position.'},
+
+{id:124,topic:'fraud',type:'mc',text:'In Agency Theory, what is the "agency problem"?',
+opts:['The difficulty auditors face when verifying management estimates','The conflict of interest that arises when agents (managers) may act in their own interests rather than in the interests of principals (shareholders)','The legal dispute between a company and its external auditors','The difficulty of comparing financial data between companies'],
+ans:1,exp:'The <strong>agency problem</strong> arises because managers (agents) may pursue personal goals – such as empire-building or excessive pay – rather than maximising shareholder (principal) value. Governance mechanisms exist to reduce this conflict.'},
+
+{id:125,topic:'fraud',type:'mc',text:'Which combination of factors best supports a stable and trustworthy financial system?',
+opts:['High leverage and weak regulation','Market volatility and speculation','Minimal disclosure and maximum returns','Transparency, investor confidence, and effective regulation'],
+ans:3,exp:'A stable financial system requires <strong>transparency</strong> (so stakeholders can make informed decisions), <strong>confidence</strong> (trust in institutions), and <strong>effective regulation</strong> (to prevent abuse and systemic risk).'},
+
+// ─── FINANCE & MARKETS (126–150) ─────────────────────────────────────────
+{id:126,topic:'finance',type:'mc',text:'Why are secondary financial markets important for primary markets?',
+opts:['They replace the need for financial regulation','They eliminate all investment risk for participants','They provide liquidity and price signals that make primary market investments more attractive','They reduce the tax burden on investors'],
+ans:2,exp:'<strong>Secondary markets</strong> (e.g. stock exchanges) allow investors to sell their investments, providing <strong>liquidity</strong>. This makes investors more willing to participate in primary markets (new share/bond issues). Price signals also reflect market expectations.'},
+
+{id:127,topic:'finance',type:'tf',text:'In secondary markets, the issuing company receives new funds each time its shares are traded between investors.',
+ans:false,exp:'<strong>False.</strong> In secondary markets, investors trade existing securities <strong>between themselves</strong>. The issuing company only receives funds when securities are first sold in the <strong>primary market</strong> (e.g. at IPO).'},
+
+{id:128,topic:'finance',type:'mc',text:'A firm increases its gearing ratio by taking on significant new long-term debt. What is the most direct financial risk of this decision?',
+opts:['Risk is eliminated because the loan finances a productive asset','Risk is unchanged since interest is tax-deductible','Risk is increased because interest must be paid regardless of the company\'s profit level','Risk is reduced because debt is cheaper than equity'],
+ans:2,exp:'Taking on debt <strong>increases financial risk</strong>. Interest is a fixed obligation – it must be paid whether or not the company is profitable. In a downturn, high debt servicing can lead to financial distress or insolvency.'},
+
+{id:129,topic:'finance',type:'mc',text:'Which of the following is an advantage of equity finance compared to debt finance?',
+opts:['Equity avoids any dilution of ownership','Equity automatically increases gearing','Equity carries no fixed repayment obligations – dividends may be reduced or cancelled','Equity always costs less than debt'],
+ans:2,exp:'Unlike debt (which requires fixed interest payments), <strong>equity dividends are discretionary</strong> – they can be reduced or omitted if the company needs to preserve cash. This gives management greater financial flexibility.'},
+
+{id:130,topic:'finance',type:'mc',text:'Which factor most directly influences an organisation\'s choice between debt and equity finance?',
+opts:['The preferences of employees','The company\'s accounting policies','Brand recognition and marketing strength','Market conditions and the relative cost of capital'],
+ans:3,exp:'The choice between debt and equity is primarily driven by <strong>cost of capital</strong> (interest rates, required return), current <strong>gearing levels</strong>, market conditions, and the company\'s ability to service debt. These are core financial management considerations.'},
+
+{id:131,topic:'finance',type:'mc',text:'Which of the following correctly describes a disadvantage of equity finance for existing shareholders?',
+opts:['Equity creates fixed interest obligations','Equity must always be repaid within 10 years','Equity may dilute existing shareholders\' ownership stake when new shares are issued','Equity eliminates all financial risk'],
+ans:2,exp:'Issuing new shares to raise equity <strong>dilutes existing shareholders</strong> – their percentage ownership falls, potentially reducing their share of dividends and voting rights. This is a key trade-off in equity financing.'},
+
+{id:132,topic:'finance',type:'mc',text:'The primary purpose of financial market regulation is to:',
+opts:['Guarantee profitability for all participants','Eliminate all competition between financial institutions','Protect investors, maintain market integrity, and preserve financial system stability','Control the strategic direction of listed companies'],
+ans:2,exp:'Financial regulation exists to <strong>protect investors</strong>, ensure markets operate fairly and transparently, prevent systemic risk, and maintain confidence in the financial system. It does not guarantee profitability or control strategy.'},
+
+{id:133,topic:'finance',type:'mc',text:'FRS 102 applies primarily to which category of UK companies?',
+opts:['All UK companies without exception','Micro-entities with turnover below £632,000','UK companies listed on the London Stock Exchange (which use IFRS)','Medium and large private UK companies not listed on a stock exchange'],
+ans:3,exp:'<strong>FRS 102</strong> is the main UK GAAP standard for medium and large private companies. Listed companies must use IFRS; micro-entities may use FRS 105. FRS 102 does not apply universally to all companies.'},
+
+{id:134,topic:'finance',type:'mc',text:'Which of the following transactions would improve a company\'s current ratio?',
+opts:['Cash purchase of inventory (current asset exchange – no change)','Credit purchase of goods (increases both assets and liabilities)','Payment to trade payables using cash (reduces both)','Collecting cash from trade receivables (current asset exchange – ratio unchanged)'],
+ans:2,exp:'Paying off <strong>trade payables with cash</strong> reduces both current assets and current liabilities. If the current ratio was already above 1, this <strong>improves</strong> (increases) the ratio because liabilities fall proportionally more. For example: CA £200, CL £100 → ratio 2.0. Pay £50 payables: CA £150, CL £50 → ratio 3.0.'},
+
+{id:135,topic:'finance',type:'mc',text:'A company borrows £500,000 to invest in new equipment. Which of the following best describes the effect on financial risk?',
+opts:['Financial risk is eliminated once the equipment generates revenue','Financial risk is reduced because interest payments are tax-deductible','Financial risk is unchanged because debt finances a productive asset','Financial risk is increased because interest must be paid regardless of profit levels'],
+ans:3,exp:'Borrowing <strong>increases financial risk</strong>. The obligation to pay interest exists irrespective of profitability. In difficult trading periods, meeting debt obligations can strain cash flow and lead to financial distress.'},
+
+{id:136,topic:'finance',type:'mc',text:'In secondary markets, which of the following is true?',
+opts:['The issuing company receives proceeds each time its shares change hands','Companies raise new capital in secondary markets','Investors trade previously issued securities between themselves','Secondary markets only exist for government bonds'],
+ans:2,exp:'In <strong>secondary markets</strong> (e.g. the London Stock Exchange), investors trade <strong>existing</strong> securities. The issuing company does not receive funds from these trades. New funds are raised only in primary markets (e.g. IPOs, rights issues).'},
+
+{id:137,topic:'finance',type:'mc',text:'Which of the following best describes a "qualified" audit opinion?',
+opts:['The auditor cannot form any opinion due to lack of evidence','The auditor is completely satisfied with the financial statements','The financial statements are materially misstated in all areas','The financial statements give a true and fair view except for specific identified matters'],
+ans:3,exp:'A <strong>qualified opinion</strong> means the auditor is broadly satisfied but has concerns about <strong>specific, limited areas</strong> (e.g. a particular accounting treatment). It is less serious than an adverse opinion or disclaimer.'},
+
+{id:138,topic:'finance',type:'mc',text:'Equity holders receive dividends. Which statement about dividends is correct?',
+opts:['Dividends must always be paid in full each year','Dividends are a fixed legal obligation like interest payments','Dividends may be reduced or cancelled at the board\'s discretion if insufficient profits are available','Dividends are paid before interest on debt'],
+ans:2,exp:'Unlike debt interest, <strong>dividends on ordinary shares are discretionary</strong>. The board may recommend no dividend in a poor year and shareholders vote on it. Interest on debt is a contractual obligation that must be paid.'},
+
+{id:139,topic:'finance',type:'mc',text:'Which of the following best describes the collaborative (peer-to-peer) economy in financial services?',
+opts:['A centralised government-run funding programme','A system where all transactions go through major high-street banks','Digital platforms that enable direct financial exchange between individuals and businesses, bypassing traditional intermediaries','Reduced internet access for financial transactions'],
+ans:2,exp:'The <strong>collaborative (P2P) economy</strong> in finance uses digital platforms to connect individuals or businesses directly – for lending, investing, or insurance – without the traditional intermediary role of banks or insurers.'},
+
+{id:140,topic:'finance',type:'mc',text:'A company is described as "highly geared." What does this mean?',
+opts:['The company has minimal debt and relies mainly on equity','The company uses proportionally more debt than equity in its capital structure','The company has no fixed assets','The company has a very high current ratio'],
+ans:1,exp:'<strong>High gearing</strong> means a company has a high proportion of debt relative to equity. This increases financial risk (due to fixed interest obligations) but may boost returns in good times (financial leverage effect).'},
+
+{id:141,topic:'finance',type:'mc',text:'Which of the following is most directly a primary market activity?',
+opts:['Buying shares in Tesco on the London Stock Exchange','A company issuing new shares to the public for the first time (IPO)','A pension fund selling government bonds to another institution','An investor trading currency on the forex market'],
+ans:1,exp:'An <strong>IPO (Initial Public Offering)</strong> is a primary market transaction – the company issues new shares to raise funds. After the IPO, those shares trade on the secondary market between investors without the company receiving further funds.'},
+
+{id:142,topic:'finance',type:'mc',text:'Which statement about equity finance is incorrect?',
+opts:['Equity finance does not require repayment','Dividends on equity are discretionary','Equity finance involves no dilution of ownership regardless of circumstances','Equity finance avoids fixed interest obligations'],
+ans:2,exp:'<strong>Issuing new equity does dilute existing shareholders</strong> – their ownership percentage falls when new shares are issued. The statement that equity involves no dilution is incorrect. The other statements about equity are broadly accurate.'},
+
+{id:143,topic:'finance',type:'mc',text:'The FCA (Financial Conduct Authority) and PRA (Prudential Regulation Authority) are both UK financial regulators. Which of the following best distinguishes their roles?',
+opts:['The FCA regulates banks\' capital levels; the PRA protects consumers','The FCA focuses on market conduct and consumer protection; the PRA focuses on the financial soundness (prudential safety) of deposit-taking institutions','They have identical roles and regulate the same institutions','The PRA regulates FinTech firms; the FCA regulates banks only'],
+ans:1,exp:'The <strong>FCA</strong> is the conduct regulator (protecting consumers, ensuring market integrity). The <strong>PRA</strong> (part of the Bank of England) is the prudential regulator, ensuring banks and insurers are financially sound and stable.'},
+
+{id:144,topic:'finance',type:'mc',text:'A company has just completed its first year of trading and shows rapidly growing revenue but declining operating profit. Which of the following is the most likely explanation?',
+opts:['The company has too many shareholders','Fixed assets are falling in value','Revenue growth is being outpaced by cost growth – investment may have been ahead of performance benefits','The company\'s dividend policy is inefficient'],
+ans:2,exp:'When revenue grows but profit falls, costs are rising faster than revenue. This often occurs in early-stage companies where <strong>investment in capacity, staff, and infrastructure precedes the full revenue benefits</strong> – a classic growth-stage pattern.'},
+
+{id:145,topic:'finance',type:'mc',text:'Which of the following best describes "information asymmetry" as a challenge in listed company governance?',
+opts:['Directors and shareholders always have the same information','External analysts always have more information than directors','Directors possess more detailed internal knowledge than shareholders who must rely on published reports – creating a potential for misrepresentation','Financial statements eliminate information asymmetry entirely'],
+ans:2,exp:'<strong>Information asymmetry</strong> exists because directors manage the business and have access to full internal data, while shareholders rely on published accounts and voluntary disclosures. This creates risk of misrepresentation and is why auditing, governance, and disclosure requirements exist.'},
+
+{id:146,topic:'finance',type:'mc',text:'Risk management is an integral part of financial management.',
+opts:['True','False'],
+ans:0,exp:'<strong>True.</strong> Effective financial management requires identifying, measuring, and managing risks – including credit risk, market risk, liquidity risk, and operational risk. Ignoring risk leads to poor investment decisions and potential financial failure.'},
+
+{id:147,topic:'finance',type:'mc',text:'An investment of £12,000 generates annual inflows of: Year 1: £4,000; Year 2: £5,000; Year 3: £6,000. When does payback occur?',
+opts:['During Year 2','During Year 3','During Year 4','End of Year 3'],
+ans:1,exp:'Cumulative: Y1 = £4,000; Y2 = £9,000; Y3 = £15,000. The £12,000 investment is recovered <strong>during Year 3</strong>: after £3,000 of the Year 3 inflow. Payback = 2 + (£3,000/£6,000) = 2.5 years into Year 3.'},
+
+{id:148,topic:'finance',type:'mc',text:'Which user of financial information is MOST concerned with a company\'s short-term liquidity?',
+opts:['Long-term equity investors','Employees concerned with job security','Lenders who have provided short-term credit facilities','Regulators monitoring systemic risk'],
+ans:2,exp:'<strong>Short-term lenders</strong> (e.g. banks with overdraft facilities, trade creditors) are most directly concerned with liquidity – specifically whether the company can repay its obligations in the near term.'},
+
+{id:149,topic:'finance',type:'mc',text:'An equity crowdfunding platform raises £200,000 for a start-up from 400 investors, each contributing £500 in exchange for small equity stakes. Under which regulation is this most likely to fall in the UK?',
+opts:['Bank of England prudential rules','PRA capital requirements','FCA regulation of investment-based crowdfunding','HMRC tax compliance rules only'],
+ans:2,exp:'<strong>Equity crowdfunding</strong> is an investment activity regulated by the <strong>FCA</strong> in the UK. Platforms must be FCA-authorised and comply with rules on financial promotions, investor protection, and disclosure.'},
+
+{id:150,topic:'finance',type:'mc',text:'Which of the following best explains why both quantitative AND qualitative analysis are needed when assessing a company\'s investment potential?',
+opts:['Quantitative data is always more reliable than qualitative data','Qualitative data replaces the need for numerical analysis in modern finance','Numbers alone can be misleading – qualitative factors such as management quality, governance, and strategic positioning provide essential context for interpreting financial data','Qualitative analysis is only relevant for ESG assessments'],
+ans:2,exp:'<strong>Effective financial analysis combines both</strong>. Quantitative data (ratios, cash flows, returns) measures performance numerically, but qualitative data (management credibility, governance, strategy, market position) explains the WHY behind the numbers and reveals risks that figures alone cannot show.'},
+
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+let answered = 0, correct = 0;
+let currentTopic = 'all';
+const state = {};
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+function renderQuestions(topicFilter) {
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  const list = topicFilter === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.topic === topicFilter);
+  list.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'q-card' + (state[q.id] ? ' answered' : '');
+    div.id = 'q' + q.id;
+
+    const topicLabel = {ratios:'Financial Ratios',esg:'ESG',fintech:'FinTech',npv:'NPV & Payback',statements:'Financial Statements',data:'Data & Sources',fraud:'Fraud & Law',finance:'Finance & Markets'}[q.topic];
+    const typeLabel = q.type === 'tf' ? 'True / False' : 'Multiple Choice';
+
+    let optionsHTML = '';
+    if (q.type === 'tf') {
+      const s = state[q.id];
+      const trueClass = s ? (q.ans === true ? 'correct-ans' : (s.chosen === true ? 'wrong-ans' : '')) : '';
+      const falseClass = s ? (q.ans === false ? 'correct-ans' : (s.chosen === false ? 'wrong-ans' : '')) : '';
+      optionsHTML = `<div class="tf-wrap">
+        <button class="tf-btn ${trueClass} ${s ? 'disabled' : ''}" onclick="answerTF(${q.id}, true)">True</button>
+        <button class="tf-btn ${falseClass} ${s ? 'disabled' : ''}" onclick="answerTF(${q.id}, false)">False</button>
+      </div>`;
+    } else {
+      const letters = ['A','B','C','D','E'];
+      const rows = q.opts.map((o, i) => {
+        const s = state[q.id];
+        let cls = '';
+        if (s) {
+          if (i === q.ans) cls = 'correct-ans';
+          else if (i === s.chosen) cls = 'wrong-ans';
+        }
+        return `<div class="opt ${cls} ${s ? 'disabled' : ''}" onclick="answerMC(${q.id}, ${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${o}</span>
+        </div>`;
+      }).join('');
+      optionsHTML = `<div class="options">${rows}</div>`;
+    }
+
+    const expDisplay = state[q.id] ? 'show' : '';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${q.id}</span>
+        <div>
+          <div class="q-topic">${topicLabel} &nbsp;·&nbsp; ${typeLabel}</div>
+          <div class="q-text">${q.text}</div>
+        </div>
+      </div>
+      ${optionsHTML}
+      <div class="explanation ${expDisplay}"><strong>✓ Explanation:</strong> ${q.exp}</div>`;
+    area.appendChild(div);
+  });
+}
+
+// ── ANSWER ────────────────────────────────────────────────────────────────
+function answerMC(id, chosen) {
+  if (state[id]) return;
+  const q = QUESTIONS.find(x => x.id === id);
+  const isCorrect = chosen === q.ans;
+  state[id] = {chosen, isCorrect};
+  answered++;
+  if (isCorrect) correct++;
+  updateStats();
+  const card = document.getElementById('q' + id);
+  const letters = ['A','B','C','D','E'];
+  const rows = q.opts.map((o, i) => {
+    let cls = '';
+    if (i === q.ans) cls = 'correct-ans';
+    else if (i === chosen) cls = 'wrong-ans';
+    return `<div class="opt ${cls} disabled">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${o}</span>
+    </div>`;
+  }).join('');
+  card.querySelector('.options').innerHTML = rows;
+  card.querySelector('.explanation').classList.add('show');
+  card.classList.add('answered');
+  checkComplete();
+}
+
+function answerTF(id, chosen) {
+  if (state[id]) return;
+  const q = QUESTIONS.find(x => x.id === id);
+  const isCorrect = chosen === q.ans;
+  state[id] = {chosen, isCorrect};
+  answered++;
+  if (isCorrect) correct++;
+  updateStats();
+  const card = document.getElementById('q' + id);
+  const trueBtn = card.querySelector('.tf-wrap button:first-child');
+  const falseBtn = card.querySelector('.tf-wrap button:last-child');
+  [trueBtn, falseBtn].forEach(b => b.classList.add('disabled'));
+  if (q.ans === true) { trueBtn.classList.add('correct-ans'); if (chosen !== true) falseBtn.classList.add('wrong-ans'); }
+  else { falseBtn.classList.add('correct-ans'); if (chosen !== false) trueBtn.classList.add('wrong-ans'); }
+  card.querySelector('.explanation').classList.add('show');
+  card.classList.add('answered');
+  checkComplete();
+}
+
+function updateStats() {
+  document.getElementById('statAnswered').textContent = answered;
+  document.getElementById('statCorrect').textContent = correct;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  document.getElementById('statScore').textContent = pct + '%';
+  const prog = Math.round((answered / 150) * 100);
+  document.getElementById('progressBar').style.width = prog + '%';
+  document.getElementById('progressText').textContent = answered + ' of 150 answered';
+}
+
+function checkComplete() {
+  if (answered === QUESTIONS.length) {
+    const pct = Math.round((correct / 150) * 100);
+    document.getElementById('finalScore').textContent = pct + '%';
+    const msgs = [
+      [90, '🏆 Outstanding! You\'re exam-ready across all three papers.'],
+      [75, '🎯 Strong performance! Review the questions you missed.'],
+      [60, '📚 Good effort – keep revisiting the weaker topic areas.'],
+      [0,  '💪 Keep practising – go back through the explanations carefully.']
+    ];
+    document.getElementById('finalMsg').textContent = msgs.find(m => pct >= m[0])[1];
+    document.getElementById('resultBanner').style.display = 'block';
+    document.getElementById('resultBanner').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function filterTopic(topic, btn) {
+  currentTopic = topic;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuestions(topic);
+}
+
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  answered = 0; correct = 0;
+  updateStats();
+  document.getElementById('resultBanner').style.display = 'none';
+  renderQuestions(currentTopic);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+
+renderQuestions('all');
+</script>
+
+</body>
+</html>
